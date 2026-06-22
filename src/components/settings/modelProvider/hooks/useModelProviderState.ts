@@ -19,6 +19,8 @@ export const useModelProviderState = () => {
   const audioModeVoice = settingsStore((s) => s.audioModeVoice)
   const openaiKey = settingsStore((s) => s.openaiKey)
   const anthropicKey = settingsStore((s) => s.anthropicKey)
+  const vertexAnthropicKey = settingsStore((s) => s.vertexAnthropicKey)
+  const vertexAnthropicRegion = settingsStore((s) => s.vertexAnthropicRegion)
   const googleKey = settingsStore((s) => s.googleKey)
   const azureKey = settingsStore((s) => s.azureKey)
   const azureEndpoint = settingsStore((s) => s.azureEndpoint)
@@ -100,6 +102,8 @@ export const useModelProviderState = () => {
     audioModeVoice,
     openaiKey,
     anthropicKey,
+    vertexAnthropicKey,
+    vertexAnthropicRegion,
     googleKey,
     azureKey,
     azureEndpoint,

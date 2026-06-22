@@ -2,6 +2,7 @@ import { logger } from '@/lib/logger'
 import { Message } from '@/features/messages/messages'
 import { createOpenAI } from '@ai-sdk/openai'
 import { createAnthropic } from '@ai-sdk/anthropic'
+import { createVertexAnthropic } from '@ai-sdk/google-vertex/anthropic'
 import { createXai } from '@ai-sdk/xai'
 import { createGoogleGenerativeAI } from '@ai-sdk/google'
 import { createCohere } from '@ai-sdk/cohere'
@@ -48,6 +49,12 @@ export function createAIRegistry(
     case 'anthropic':
       providers.anthropic = createAnthropic({
         apiKey: params.apiKey,
+      }) as unknown as ReturnType<typeof createOpenAI>
+      break
+    case 'vertex-anthropic':
+      providers['vertex-anthropic'] = createVertexAnthropic({
+        project: params.apiKey,
+        location: params.resourceName || 'us-east5',
       }) as unknown as ReturnType<typeof createOpenAI>
       break
     case 'google':

@@ -40,6 +40,7 @@ async function handler(
     model,
     localLlmUrl,
     azureEndpoint,
+    vertexAnthropicRegion,
     stream,
     useSearchGrounding,
     dynamicRetrievalThreshold,
@@ -54,7 +55,8 @@ async function handler(
   // APIキーの取得と検証
   let aiApiKey = apiKey
   let usesServerSecret = false
-  if (isVercelCloudAIService(aiService)) {
+  // vertex-anthropic は apiKey ではなく GCP プロジェクトIDを受け取るため対象外
+  if (isVercelCloudAIService(aiService) && aiService !== 'vertex-anthropic') {
     if (!aiApiKey) {
       // 環境変数から[サービス名]_KEY または [サービス名]_API_KEY の形式でAPIキーを取得
       const servicePrefix = aiService.toUpperCase()
@@ -122,7 +124,12 @@ async function handler(
     const registry = createAIRegistry(aiService as VercelAIService, {
       apiKey: aiApiKey,
       baseURL: localLlmUrl,
-      resourceName: modifiedAzureEndpoint,
+      resourceName:
+        aiService === 'vertex-anthropic'
+          ? vertexAnthropicRegion ||
+            process.env.VERTEX_ANTHROPIC_REGION ||
+            'global'
+          : modifiedAzureEndpoint,
     })
 
     if (!registry) {

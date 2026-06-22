@@ -52,13 +52,15 @@ const getAIConfig = () => {
   // AIServiceとして扱う（より広い型）
   const aiService = ss.selectAIService as AIService
 
-  // APIキー名は条件分岐で取得
+  // APIキー名は条件分岐で取得（vertex-anthropicはプロジェクトIDをキーとして使用）
   const apiKey =
-    typeof aiService === 'string' &&
-    aiService !== 'dify' &&
-    aiService !== 'custom-api'
-      ? (ss[`${aiService}Key` as keyof typeof ss] as string)
-      : ''
+    aiService === 'vertex-anthropic'
+      ? ss.vertexAnthropicKey
+      : typeof aiService === 'string' &&
+          aiService !== 'dify' &&
+          aiService !== 'custom-api'
+        ? (ss[`${aiService}Key` as keyof typeof ss] as string)
+        : ''
 
   return {
     aiApiKey: apiKey,
@@ -66,6 +68,7 @@ const getAIConfig = () => {
     selectAIModel: ss.selectAIModel,
     localLlmUrl: ss.localLlmUrl,
     azureEndpoint: ss.azureEndpoint,
+    vertexAnthropicRegion: ss.vertexAnthropicRegion,
     useSearchGrounding: ss.useSearchGrounding,
     temperature: ss.temperature,
     maxTokens: ss.maxTokens,
@@ -152,6 +155,7 @@ export async function getVercelAIChatResponse(messages: Message[]) {
         model: selectAIModel,
         localLlmUrl,
         azureEndpoint,
+        vertexAnthropicRegion: getAIConfig().vertexAnthropicRegion,
         useSearchGrounding,
         temperature,
         maxTokens,

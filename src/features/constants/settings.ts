@@ -20,6 +20,7 @@ export type VercelCloudAIService =
   | 'lmstudio'
   | 'ollama'
   | 'custom-api'
+  | 'vertex-anthropic'
 
 export type VercelLocalAIService = 'lmstudio' | 'ollama' | 'custom-api'
 
@@ -42,6 +43,7 @@ export const isVercelCloudAIService = (
     'fireworks',
     'deepseek',
     'openrouter',
+    'vertex-anthropic',
   ]
   return cloudServices.includes(service as VercelCloudAIService)
 }
@@ -101,6 +103,7 @@ export interface AIServiceConfig {
     conversationId: string
   }
   deepseek: { key: string; model: string }
+  'vertex-anthropic': { key: string; model: string }
 }
 
 export type AIVoice =

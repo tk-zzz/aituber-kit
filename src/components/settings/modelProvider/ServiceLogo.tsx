@@ -5,6 +5,8 @@ const aiServiceLogos: Record<AIService, string> = {
   openai: '/images/ai-logos/openai.svg',
   anthropic: '/images/ai-logos/anthropic.svg',
   google: '/images/ai-logos/google.svg',
+  // Vertex AI 専用ロゴがないため、プラットフォーム側の Google ロゴを流用
+  'vertex-anthropic': '/images/ai-logos/google.svg',
   azure: '/images/ai-logos/azure.svg',
   xai: '/images/ai-logos/xai.svg',
   groq: '/images/ai-logos/groq.svg',

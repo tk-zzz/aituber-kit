@@ -352,6 +352,29 @@ const modelDefinitions: Record<AIService, ModelInfo[]> = {
     },
     { name: 'claude-3-haiku-20240307', multiModal: true },
   ],
+  'vertex-anthropic': [
+    {
+      name: 'claude-sonnet-4-5',
+      multiModal: true,
+      isDefault: true,
+    },
+    {
+      name: 'claude-haiku-4-5',
+      multiModal: true,
+    },
+    {
+      name: 'claude-sonnet-4-0',
+      multiModal: true,
+    },
+    {
+      name: 'claude-3-5-sonnet-v2@20241022',
+      multiModal: true,
+    },
+    {
+      name: 'claude-3-5-haiku@20241022',
+      multiModal: true,
+    },
+  ],
   google: [
     {
       name: 'gemini-3.5-flash',

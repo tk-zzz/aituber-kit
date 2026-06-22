@@ -70,6 +70,8 @@ interface APIKeys {
   fireworksKey: string
   deepseekKey: string
   openrouterKey: string
+  vertexAnthropicKey: string
+  vertexAnthropicRegion: string
   lmstudioKey: string
   ollamaKey: string
   koeiromapKey: string
@@ -357,6 +359,9 @@ const getInitialValuesFromEnv = (): SettingsState => ({
   difyKey: '',
   deepseekKey: '',
   openrouterKey: '',
+  vertexAnthropicKey: process.env.NEXT_PUBLIC_VERTEX_ANTHROPIC_PROJECT || '',
+  vertexAnthropicRegion:
+    process.env.NEXT_PUBLIC_VERTEX_ANTHROPIC_REGION || 'global',
   lmstudioKey: '',
   ollamaKey: '',
   koeiromapKey: process.env.NEXT_PUBLIC_KOEIROMAP_KEY || '',
@@ -1104,6 +1109,8 @@ export const selectPersistedSettings = (state: SettingsState) => ({
   difyKey: state.difyKey,
   deepseekKey: state.deepseekKey,
   openrouterKey: state.openrouterKey,
+  vertexAnthropicKey: state.vertexAnthropicKey,
+  vertexAnthropicRegion: state.vertexAnthropicRegion,
   lmstudioKey: state.lmstudioKey,
   ollamaKey: state.ollamaKey,
   koeiromapKey: state.koeiromapKey,

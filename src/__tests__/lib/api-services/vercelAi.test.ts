@@ -57,6 +57,11 @@ jest.mock('@ai-sdk/anthropic', () => ({
   createAnthropic: jest.fn().mockReturnValue(jest.fn()),
 }))
 
+// 実体を読み込むと jsdom の fetch に対する Function.prototype.toString 判定で落ちるためモック化
+jest.mock('@ai-sdk/google-vertex/anthropic', () => ({
+  createVertexAnthropic: jest.fn().mockReturnValue(jest.fn()),
+}))
+
 jest.mock('@ai-sdk/google', () => ({
   createGoogleGenerativeAI: jest.fn().mockReturnValue(jest.fn()),
 }))

@@ -8,6 +8,7 @@ import { GenericAIServiceConfig } from './modelProvider/GenericAIServiceConfig'
 import { OpenAIConfig } from './modelProvider/OpenAIConfig'
 import { GoogleConfig } from './modelProvider/GoogleConfig'
 import { AzureConfig } from './modelProvider/AzureConfig'
+import { VertexAnthropicConfig } from './modelProvider/VertexAnthropicConfig'
 import { OpenRouterConfig } from './modelProvider/OpenRouterConfig'
 import { MultiModalToggle } from './modelProvider/MultiModalToggle'
 import { useModelProviderState } from './modelProvider/hooks/useModelProviderState'
@@ -76,6 +77,17 @@ const ModelProvider = () => {
             realtimeAPIMode={state.realtimeAPIMode}
             realtimeAPIModeContentType={state.realtimeAPIModeContentType}
             realtimeAPIModeVoice={state.realtimeAPIModeVoice}
+            enableMultiModal={state.enableMultiModal}
+          />
+        )
+
+      case 'vertex-anthropic':
+        return (
+          <VertexAnthropicConfig
+            vertexAnthropicKey={state.vertexAnthropicKey}
+            vertexAnthropicRegion={state.vertexAnthropicRegion}
+            selectAIModel={state.selectAIModel}
+            customModel={state.customModel}
             enableMultiModal={state.enableMultiModal}
           />
         )

@@ -6,6 +6,7 @@ export { GenericAIServiceConfig } from './GenericAIServiceConfig'
 export { OpenAIConfig } from './OpenAIConfig'
 export { GoogleConfig } from './GoogleConfig'
 export { AzureConfig } from './AzureConfig'
+export { VertexAnthropicConfig } from './VertexAnthropicConfig'
 export { useModelProviderState } from './hooks/useModelProviderState'
 export { useAIServiceHandlers } from './hooks/useAIServiceHandlers'
 export {

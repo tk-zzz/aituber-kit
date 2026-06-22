@@ -30,6 +30,7 @@ export const aiServiceOptions: AIServiceConfig[] = [
   { value: 'ollama', label: 'Ollama' },
   { value: 'dify', label: 'Dify' },
   { value: 'custom-api', label: 'Custom API' },
+  { value: 'vertex-anthropic', label: 'Vertex AI (Anthropic)' },
 ]
 
 export const getServiceConfigByKey = (
@@ -157,6 +158,13 @@ export const getServiceConfigByKey = (
   'custom-api': {
     value: 'custom-api',
     label: 'Custom API',
+    showMultiModalToggle: true,
+  },
+  'vertex-anthropic': {
+    value: 'vertex-anthropic',
+    label: 'Vertex AI (Anthropic)',
+    description:
+      'Google Cloud Vertex AI 経由で Anthropic Claude を使用。Application Default Credentials (ADC) を使用します。',
     showMultiModalToggle: true,
   },
 })

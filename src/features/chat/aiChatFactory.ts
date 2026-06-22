@@ -37,6 +37,7 @@ export async function getAIChatResponseStream(
     case 'lmstudio':
     case 'ollama':
     case 'custom-api':
+    case 'vertex-anthropic':
       return options.signal
         ? getVercelAIChatResponseStream(messages, options)
         : getVercelAIChatResponseStream(messages)
