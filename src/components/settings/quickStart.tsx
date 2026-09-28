@@ -185,6 +185,9 @@ const QuickStart = () => {
         return modelState.openrouterKey
       case 'dify':
         return modelState.difyKey
+      // vertex-anthropic は APIキーではなく GCP プロジェクトIDを保持する
+      case 'vertex-anthropic':
+        return modelState.vertexAnthropicKey
       default:
         return ''
     }
@@ -227,6 +230,9 @@ const QuickStart = () => {
         break
       case 'openrouter':
         settingsStore.setState({ openrouterKey: value })
+        break
+      case 'vertex-anthropic':
+        settingsStore.setState({ vertexAnthropicKey: value })
         break
       case 'dify':
         settingsStore.setState({ difyKey: value })

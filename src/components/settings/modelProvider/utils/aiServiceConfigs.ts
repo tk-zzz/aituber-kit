@@ -163,6 +163,10 @@ export const getServiceConfigByKey = (
   'vertex-anthropic': {
     value: 'vertex-anthropic',
     label: 'Vertex AI (Anthropic)',
+    // keyLabel は GenericAIServiceConfig とクイックスタートの入力欄用。
+    // 詳細設定は VertexAnthropicConfig が専用UIを描画するため重複しない。
+    keyLabel: 'GCP Project ID',
+    keyPlaceholder: 'your-gcp-project-id',
     description:
       'Google Cloud Vertex AI 経由で Anthropic Claude を使用。Application Default Credentials (ADC) を使用します。',
     showMultiModalToggle: true,

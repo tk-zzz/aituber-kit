@@ -354,9 +354,25 @@ const modelDefinitions: Record<AIService, ModelInfo[]> = {
   ],
   'vertex-anthropic': [
     {
-      name: 'claude-sonnet-4-5',
+      name: 'claude-opus-5',
+      multiModal: true,
+    },
+    {
+      name: 'claude-sonnet-5',
       multiModal: true,
       isDefault: true,
+    },
+    {
+      name: 'claude-opus-4-8',
+      multiModal: true,
+    },
+    {
+      name: 'claude-sonnet-4-6',
+      multiModal: true,
+    },
+    {
+      name: 'claude-sonnet-4-5',
+      multiModal: true,
     },
     {
       name: 'claude-haiku-4-5',
